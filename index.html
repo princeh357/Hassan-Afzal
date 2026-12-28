@@ -20,7 +20,8 @@ nav{display:flex;gap:18px;align-items:center}nav a{color:var(--ink);text-decorat
 .about{background:var(--pale);text-align:center;padding:36px 8%;line-height:1.8;color:var(--muted)}.about h2{font:30px Georgia,serif;color:var(--ink);margin:0 0 10px}
 footer{background:#38252e;color:#fff;padding:28px 6%;text-align:center;font-size:13px}footer strong{font:22px Georgia,serif}
 .modal{display:none;position:fixed;inset:0;background:#1d1018a8;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.panel{background:white;border-radius:18px;padding:23px;width:min(100%,440px);max-height:90vh;overflow:auto}.panel h2{font:26px Georgia,serif;margin:0 0 6px}.panel p{color:var(--muted);font-size:13px}.panel label{display:block;font-size:13px;margin:12px 0 5px}.panel input,.panel textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:14px Arial}.panel textarea{min-height:70px}.actions{display:flex;gap:10px;margin-top:16px}.actions button{flex:1;padding:12px;border:0;border-radius:9px;cursor:pointer;font-weight:bold}.send{background:#25D366;color:white}.cancel{background:#f5edf1;color:var(--ink)}
-.notice{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}\n.color-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.color-choice{border:1px solid var(--line);background:#fff7fa;border-radius:10px;padding:10px 6px;cursor:pointer;font-weight:bold;color:var(--ink)}.color-choice.selected{border:2px solid var(--pink);background:#ffe4ef}.swatch{display:block;width:25px;height:25px;border-radius:50%;margin:0 auto 6px;border:1px solid #0002}
+.notice{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
+.color-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.color-choice{border:1px solid var(--line);background:#fff7fa;border-radius:10px;padding:10px 6px;cursor:pointer;font-weight:bold;color:var(--ink)}.color-choice.selected{border:2px solid var(--pink);background:#ffe4ef}.swatch{display:block;width:25px;height:25px;border-radius:50%;margin:0 auto 6px;border:1px solid #0002}
 @media(max-width:800px){.products{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding-top:38px}.hero img{height:250px}nav a{display:none}}
 @media(max-width:420px){.products{gap:10px}.product img{height:155px}.info{padding:11px}.info h3{font-size:14px}}
 </style>
@@ -43,13 +44,14 @@ footer{background:#38252e;color:#fff;padding:28px 6%;text-align:center;font-size
  <article class="product"><img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80" alt="Face Wash"><div class="info"><div class="tag">SKINCARE</div><h3>Face Wash</h3><div class="price">Rs. 450</div><button class="buy" onclick="add(3)">Add to Cart</button></div></article>
  <article class="product"><img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=80" alt="Lip Gloss"><div class="info"><div class="tag">MAKEUP</div><h3>Lip Gloss</h3><div class="price">Rs. 450</div><button class="buy" onclick="add(4)">Add to Cart</button></div></article>
  <article class="product"><img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=80" alt="Lip Balm"><div class="info"><div class="tag">LIP CARE</div><h3>Lip Balm</h3><div class="price">Rs. 450</div><button class="buy" onclick="add(5)">Add to Cart</button></div></article>
- <article class="product"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=80" alt="Mehndi" loading="lazy"><div class="info"><div class="tag">MEHNDI</div><h3>Mehndi</h3><div class="price">Rs. 200</div><button class="buy" onclick="add(6)">Add to Cart</button></div></article>
+ <article class="product"><img src="https://images.pexels.com/photos/939836/pexels-photo-939836.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Mehndi design on hand" loading="lazy"><div class="info"><div class="tag">MEHNDI</div><h3>Mehndi</h3><div class="price">Rs. 200</div><button class="buy" onclick="add(6)">Add to Cart</button></div></article>
 </div>
 </section>
 <section class="about" id="about"><h2>Welcome to My Own Store</h2>Beauty picks made for your everyday glow. Browse your favourites and order easily through WhatsApp.</section>
 </main>
 <footer><strong>My Own Store</strong><p>Beauty • Makeup • Skincare</p><p>For orders, message us on WhatsApp: 03085273383</p>© 2026 My Own Store</footer>
-<div class="modal" id="colorModal"><div class="panel"><h2 id="colorTitle">Choose a colour 💗</h2><p>Please select your preferred colour before adding this item to cart.</p><div class="color-options" id="colorOptions"></div><div class="actions"><button class="cancel" onclick="closeColorModal()">Cancel</button><button class="send" onclick="confirmColor()">Add to Cart</button></div></div></div>\n<div class="modal" id="orderModal">
+<div class="modal" id="colorModal"><div class="panel"><h2 id="colorTitle">Choose a colour 💗</h2><p>Please select your preferred colour before adding this item to cart.</p><div class="color-options" id="colorOptions"></div><div class="actions"><button class="cancel" onclick="closeColorModal()">Cancel</button><button class="send" onclick="confirmColor()">Add to Cart</button></div></div></div>
+<div class="modal" id="orderModal">
  <div class="panel">
   <h2>Your Order 💗</h2><p id="orderSummary"></p>
   <label for="customer">Your name</label><input id="customer" placeholder="Enter your name">
@@ -66,7 +68,7 @@ const products=[
 {id:3,name:"Face Wash",cat:"SKINCARE",price:450,img:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"},
 {id:4,name:"Lip Gloss",cat:"MAKEUP",price:450,img:"https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=80"},
 {id:5,name:"Lip Balm",cat:"LIP CARE",price:450,img:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=80"},
-{id:6,name:"Mehndi",cat:"MEHNDI",price:200,img:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=80"}];
+{id:6,name:"Mehndi",cat:"MEHNDI",price:200,img:"https://images.pexels.com/photos/939836/pexels-photo-939836.jpeg?auto=compress&cs=tinysrgb&w=900"}];
 const cart={};let pendingProduct=null,selectedColor=null;
 const colorSets={1:[["Red","#d71920"],["Pink","#f48fb1"],["Nude","#c69c83"],["Maroon","#800020"],["Brown","#795548"],["Berry","#8e2454"]],2:[["Red","#e53935"],["Pink","#f48fb1"],["Black","#222"],["White","#fff"],["Purple","#8e44ad"],["Blue","#2878c7"],["Nude","#c69c83"],["Green","#39845a"],["Maroon","#800020"]]};
 const money=n=>"Rs. "+n.toLocaleString("en-PK");
