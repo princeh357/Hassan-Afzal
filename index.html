@@ -60,34 +60,23 @@ footer{background:#38252e;color:#fff;padding:28px 6%;text-align:center;font-size
 </div>
 <script>
 const products=[
- {id:1,name:"Lipstick",cat:"MAKEUP",price:450,img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80"},
- {id:2,name:"Nail Polish",cat:"NAIL CARE",price:450,img:"https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=80"},
- {id:3,name:"Face Wash",cat:"SKINCARE",price:450,img:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"},
- {id:4,name:"Lip Gloss",cat:"MAKEUP",price:450,img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80"},
- {id:5,name:"Lip Balm",cat:"LIP CARE",price:450,img:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=80"}
-];
-const cart={};\nlet pendingProduct=null,selectedColor=null;\nconst colorSets={1:[["Red","#d71920"],["Pink","#f48fb1"],["Nude","#c69c83"],["Maroon","#800020"],["Brown","#795548"],["Berry","#8e2454"]],2:[["Red","#e53935"],["Pink","#f48fb1"],["Black","#222222"],["White","#ffffff"],["Purple","#8e44ad"],["Blue","#2878c7"],["Nude","#c69c83"],["Green","#39845a"],["Maroon","#800020"]]};
+{id:1,name:"Lipstick",cat:"MAKEUP",price:450,img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80"},
+{id:2,name:"Nail Polish",cat:"NAIL CARE",price:450,img:"https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=80"},
+{id:3,name:"Face Wash",cat:"SKINCARE",price:450,img:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"},
+{id:4,name:"Lip Gloss",cat:"MAKEUP",price:450,img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80"},
+{id:5,name:"Lip Balm",cat:"LIP CARE",price:450,img:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=80"}];
+const cart={};let pendingProduct=null,selectedColor=null;
+const colorSets={1:[["Red","#d71920"],["Pink","#f48fb1"],["Nude","#c69c83"],["Maroon","#800020"],["Brown","#795548"],["Berry","#8e2454"]],2:[["Red","#e53935"],["Pink","#f48fb1"],["Black","#222"],["White","#fff"],["Purple","#8e44ad"],["Blue","#2878c7"],["Nude","#c69c83"],["Green","#39845a"],["Maroon","#800020"]]};
 const money=n=>"Rs. "+n.toLocaleString("en-PK");
-function render(){
- document.getElementById("productGrid").innerHTML=products.map(p=>`<article class="product"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="info"><div class="tag">${p.cat}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div><button class="buy" onclick="add(${p.id})">Add to Cart</button></div></article>`).join("");
- document.getElementById("productCount").textContent=products.length;
- document.getElementById("count").textContent=Object.values(cart).reduce((a,b)=>a+b.qty,0);
-}
-function add(id){const p=products.find(x=>x.id===id);if(id===1||id===2){pendingProduct=p;selectedColor=null;document.getElementById("colorTitle").textContent=p.name+" — Choose a colour";document.getElementById("colorOptions").innerHTML=colorSets[id].map(([name,hex])=>'<button class="color-choice" onclick="selectColor(\\''+name+'\\',this)"><span class="swatch" style="background:'+hex+'"></span>'+name+'</button>').join("");document.getElementById("colorModal").classList.add("show");return}addLine(p,"Standard")}\nfunction selectColor(name,el){selectedColor=name;document.querySelectorAll(".color-choice").forEach(x=>x.classList.remove("selected"));el.classList.add("selected")}\nfunction closeColorModal(){document.getElementById("colorModal").classList.remove("show")}\nfunction confirmColor(){if(!selectedColor){alert("Please select a colour.");return}addLine(pendingProduct,selectedColor);closeColorModal()}\nfunction addLine(p,color){const key=p.id+"_"+color;cart[key]=cart[key]||{product:p,color,qty:0};cart[key].qty++;render();openCart()}
-function openCart(){
- const items=products.filter(p=>cart[p.id]);if(!items.length){alert("Your cart is empty. Please add a product first.");return}
- document.getElementById("orderSummary").textContent=items.map(p=>`${p.name} × ${cart[p.id]} — ${money(p.price*cart[p.id])}`).join(" | ")+ " | Total: "+money(items.reduce((s,p)=>s+p.price*cart[p.id],0));
- document.getElementById("orderModal").classList.add("show");
-}
-function closeModal(){document.getElementById("orderModal").classList.remove("show")}
-function sendOrder(){
- const name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim();
- if(!name||!phone||!address){alert("Please enter your name, phone number and delivery address.");return}
- const items=products.filter(p=>cart[p.id]);const total=items.reduce((s,p)=>s+p.price*cart[p.id],0);
- const lines=items.map(p=>`• ${p.name} x ${cart[p.id]} = ${money(p.price*cart[p.id])}`).join("\n");
- const message=`Assalam o Alaikum! I want to place an order from My Own Store 💗\n\nCustomer: ${name}\nPhone: ${phone}\nAddress: ${address}\n\nOrder:\n${lines}\n\nTotal: ${money(total)}\n\nPlease confirm my order. Thank you!`;
- window.open("https://wa.me/923085273383?text="+encodeURIComponent(message),"_blank");
-}
+function render(){document.getElementById("productGrid").innerHTML=products.map(p=>`<article class="product"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="info"><div class="tag">${p.cat}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div><button class="buy" onclick="add(${p.id})">Add to Cart</button></div></article>`).join("");document.getElementById("productCount").textContent=products.length;document.getElementById("count").textContent=Object.values(cart).reduce((s,x)=>s+x.qty,0);}
+function add(id){const p=products.find(x=>x.id===id);if(id===1||id===2){pendingProduct=p;selectedColor=null;document.getElementById("colorTitle").textContent=p.name+" — Choose a colour";document.getElementById("colorOptions").innerHTML=colorSets[id].map(([name,hex])=>`<button type="button" class="color-choice" onclick="selectColor('${name}',this)"><span class="swatch" style="background:${hex}"></span>${name}</button>`).join("");document.getElementById("colorModal").classList.add("show");return;}addLine(p,"Standard");}
+function selectColor(name,el){selectedColor=name;document.querySelectorAll(".color-choice").forEach(x=>x.classList.remove("selected"));el.classList.add("selected");}
+function closeColorModal(){document.getElementById("colorModal").classList.remove("show");}
+function confirmColor(){if(!selectedColor){alert("Please select a colour.");return;}addLine(pendingProduct,selectedColor);closeColorModal();}
+function addLine(p,color){const key=p.id+"_"+color;if(!cart[key])cart[key]={product:p,color,qty:0};cart[key].qty++;render();openCart();}
+function openCart(){const entries=Object.values(cart);if(!entries.length){alert("Your cart is empty. Please add a product first.");return;}const total=entries.reduce((s,x)=>s+x.product.price*x.qty,0);document.getElementById("orderSummary").textContent=entries.map(x=>x.product.name+" ("+x.color+") × "+x.qty+" — "+money(x.product.price*x.qty)).join(" | ")+" | Total: "+money(total);document.getElementById("orderModal").classList.add("show");}
+function closeModal(){document.getElementById("orderModal").classList.remove("show");}
+function sendOrder(){const name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim();if(!name||!phone||!address){alert("Please enter your name, phone number and delivery address.");return;}const entries=Object.values(cart),total=entries.reduce((s,x)=>s+x.product.price*x.qty,0);const lines=entries.map(x=>"• "+x.product.name+" ("+x.color+") x "+x.qty+" = "+money(x.product.price*x.qty)).join("\n");const message="Assalam o Alaikum! I want to place an order from My Own Store 💗\n\nCustomer: "+name+"\nPhone: "+phone+"\nAddress: "+address+"\n\nOrder:\n"+lines+"\n\nTotal: "+money(total)+"\n\nPlease confirm my order. Thank you!";window.open("https://wa.me/923085273383?text="+encodeURIComponent(message),"_blank");}
 render();
 </script>
 </body>
