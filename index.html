@@ -54,10 +54,10 @@ footer{background:#38252e;color:#fff;padding:28px 6%;text-align:center;font-size
 </div>
 <script>
 const products=[
- {id:1,name:"Rose Glow Lipstick",cat:"MAKEUP",price:1200,img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80"},
- {id:2,name:"Radiance Face Serum",cat:"SKINCARE",price:1850,img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"},
- {id:3,name:"Soft Glam Makeup Kit",cat:"MAKEUP",price:2500,img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80"},
- {id:4,name:"Daily Moisturizer",cat:"SKINCARE",price:1600,img:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"}
+ {id:1,name:"Rose Glow Lipstick",cat:"MAKEUP",price:500,img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80"},
+ {id:2,name:"Radiance Face Serum",cat:"SKINCARE",price:500,img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"},
+ {id:3,name:"Soft Glam Makeup Kit",cat:"MAKEUP",price:500,img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80"},
+ {id:4,name:"Daily Moisturizer",cat:"SKINCARE",price:500,img:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"}
 ];
 const cart={};
 const money=n=>"Rs. "+n.toLocaleString("en-PK");
@@ -68,7 +68,7 @@ function render(){
 function add(id){cart[id]=(cart[id]||0)+1;render();openCart()}
 function openCart(){
  const items=products.filter(p=>cart[p.id]);if(!items.length){alert("Your cart is empty. Please add a product first.");return}
- document.getElementById("orderSummary").textContent=items.map(p=>`${p.name} × ${cart[p.id]} — ${money(p.price*cart[p.id])}`).join(" | ")+" | Total: "+money(items.reduce((s,p)=>s+p.price*cart[p.id],0));
+ document.getElementById("orderSummary").textContent=items.map(p=>`${p.name} × ${cart[p.id]} — ${money(p.price*cart[p.id])}`).join(" | ")+ " | Total: "+money(items.reduce((s,p)=>s+p.price*cart[p.id],0));
  document.getElementById("orderModal").classList.add("show");
 }
 function closeModal(){document.getElementById("orderModal").classList.remove("show")}
