@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7fa">
+<title>My Own Store | Beauty & Makeup</title>
+<style>
+:root{--pink:#d94f83;--deep:#9f315d;--pale:#fff1f6;--ink:#33242b;--muted:#806d75;--line:#f0dce5}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Nastaliq Urdu",sans-serif;color:var(--ink);background:#fff}
+header{background:linear-gradient(120deg,#fff1f6,#fff);padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-family:Georgia,serif;font-size:25px;font-weight:bold;color:var(--deep)}.brand small{display:block;font:11px Arial;letter-spacing:3px;color:var(--muted);margin-top:3px}
+nav{display:flex;gap:18px;align-items:center}nav a{color:var(--ink);text-decoration:none;font-size:14px}
+.cart{border:0;background:var(--pink);color:white;padding:11px 16px;border-radius:25px;font-weight:bold;cursor:pointer}
+.hero{padding:58px 7%;background:linear-gradient(110deg,#fff1f6 0%,#fff 70%);display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.eyebrow{color:var(--pink);letter-spacing:3px;font-size:12px;font-weight:bold}.hero h1{font:clamp(35px,5vw,60px) Georgia,serif;line-height:1.08;margin:13px 0}.hero p{color:var(--muted);line-height:1.7;max-width:470px}.primary{display:inline-block;background:var(--pink);color:white;padding:13px 23px;border-radius:28px;text-decoration:none;font-weight:bold;margin-top:10px}
+.hero img{width:100%;height:340px;object-fit:cover;border-radius:22px;box-shadow:0 16px 45px #9f315d20}
+.section{padding:48px 6%}.section h2{text-align:center;font:34px Georgia,serif;margin:0 0 8px}.sub{text-align:center;color:var(--muted);margin:0 0 28px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:white;transition:.2s}.product:hover{transform:translateY(-4px);box-shadow:0 12px 30px #9f315d14}.product img{width:100%;height:205px;object-fit:cover;background:var(--pale)}.info{padding:15px}.tag{font-size:10px;letter-spacing:1px;color:var(--pink);font-weight:bold}.info h3{font-size:16px;margin:8px 0}.price{font-weight:bold;color:var(--deep);font-size:17px}.buy{width:100%;border:0;background:var(--pale);color:var(--deep);padding:11px;border-radius:9px;font-weight:bold;cursor:pointer;margin-top:12px}.buy:hover{background:var(--pink);color:white}
+.about{background:var(--pale);text-align:center;padding:36px 8%;line-height:1.8;color:var(--muted)}.about h2{font:30px Georgia,serif;color:var(--ink);margin:0 0 10px}
+footer{background:#38252e;color:#fff;padding:28px 6%;text-align:center;font-size:13px}footer strong{font:22px Georgia,serif}
+.modal{display:none;position:fixed;inset:0;background:#1d1018a8;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.panel{background:white;border-radius:18px;padding:23px;width:min(100%,440px);max-height:90vh;overflow:auto}.panel h2{font:26px Georgia,serif;margin:0 0 6px}.panel p{color:var(--muted);font-size:13px}.panel label{display:block;font-size:13px;margin:12px 0 5px}.panel input,.panel textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:14px Arial}.panel textarea{min-height:70px}.actions{display:flex;gap:10px;margin-top:16px}.actions button{flex:1;padding:12px;border:0;border-radius:9px;cursor:pointer;font-weight:bold}.send{background:#25D366;color:white}.cancel{background:#f5edf1;color:var(--ink)}
+.notice{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
+@media(max-width:800px){.products{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding-top:38px}.hero img{height:250px}nav a{display:none}}
+@media(max-width:420px){.products{gap:10px}.product img{height:155px}.info{padding:11px}.info h3{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">My Own Store<small>BEAUTY • CARE • CONFIDENCE</small></div>
+  <nav><a href="#home">Home</a><a href="#products">Products</a><a href="#about">About</a><button class="cart" onclick="openCart()">Cart (<span id="count">0</span>)</button></nav>
+</header>
+<main>
+<section class="hero" id="home">
+ <div><div class="eyebrow">YOUR BEAUTY, YOUR STYLE</div><h1>Feel Beautiful.<br>Every Day.</h1><p>Discover your everyday beauty favourites — makeup, skincare and little essentials that make you feel amazing.</p><a class="primary" href="#products">Shop Collection</a></div>
+ <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=85" alt="Beauty makeup collection">
+</section>
+<section class="section" id="products">
+ <h2>Our Best Sellers</h2><p class="sub">A little beauty treat, just for you ✨</p>
+ <div class="products" id="productGrid"></div>
+</section>
+<section class="about" id="about"><h2>Welcome to My Own Store</h2>Beauty picks made for your everyday glow. Browse your favourites and order easily through WhatsApp.</section>
+</main>
+<footer><strong>My Own Store</strong><p>Beauty • Makeup • Skincare</p><p>For orders, message us on WhatsApp: 03085273383</p>© 2026 My Own Store</footer>
+<div class="modal" id="orderModal">
+ <div class="panel">
+  <h2>Your Order 💗</h2><p id="orderSummary"></p>
+  <label for="customer">Your name</label><input id="customer" placeholder="Enter your name">
+  <label for="phone">Your phone number</label><input id="phone" placeholder="03XXXXXXXXX" inputmode="tel">
+  <label for="address">Delivery address</label><textarea id="address" placeholder="House, street, city"></textarea>
+  <div class="actions"><button class="cancel" onclick="closeModal()">Cancel</button><button class="send" onclick="sendOrder()">Order on WhatsApp</button></div>
+  <div class="notice">WhatsApp will open with your order message. Press Send there to place the order.</div>
+ </div>
+</div>
+<script>
+const products=[
+ {id:1,name:"Rose Glow Lipstick",cat:"MAKEUP",price:1200,img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80"},
+ {id:2,name:"Radiance Face Serum",cat:"SKINCARE",price:1850,img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"},
+ {id:3,name:"Soft Glam Makeup Kit",cat:"MAKEUP",price:2500,img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80"},
+ {id:4,name:"Daily Moisturizer",cat:"SKINCARE",price:1600,img:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"}
+];
+const cart={};
+const money=n=>"Rs. "+n.toLocaleString("en-PK");
+function render(){
+ document.getElementById("productGrid").innerHTML=products.map(p=>`<article class="product"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="info"><div class="tag">${p.cat}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div><button class="buy" onclick="add(${p.id})">Add to Cart</button></div></article>`).join("");
+ document.getElementById("count").textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+}
+function add(id){cart[id]=(cart[id]||0)+1;render();openCart()}
+function openCart(){
+ const items=products.filter(p=>cart[p.id]);if(!items.length){alert("Your cart is empty. Please add a product first.");return}
+ document.getElementById("orderSummary").textContent=items.map(p=>`${p.name} × ${cart[p.id]} — ${money(p.price*cart[p.id])}`).join(" | ")+" | Total: "+money(items.reduce((s,p)=>s+p.price*cart[p.id],0));
+ document.getElementById("orderModal").classList.add("show");
+}
+function closeModal(){document.getElementById("orderModal").classList.remove("show")}
+function sendOrder(){
+ const name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim();
+ if(!name||!phone||!address){alert("Please enter your name, phone number and delivery address.");return}
+ const items=products.filter(p=>cart[p.id]);const total=items.reduce((s,p)=>s+p.price*cart[p.id],0);
+ const lines=items.map(p=>`• ${p.name} x ${cart[p.id]} = ${money(p.price*cart[p.id])}`).join("\n");
+ const message=`Assalam o Alaikum! I want to place an order from My Own Store 💗\n\nCustomer: ${name}\nPhone: ${phone}\nAddress: ${address}\n\nOrder:\n${lines}\n\nTotal: ${money(total)}\n\nPlease confirm my order. Thank you!`;
+ window.open("https://wa.me/923085273383?text="+encodeURIComponent(message),"_blank");
+}
+render();
+</script>
+</body>
+</html>
