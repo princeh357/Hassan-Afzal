@@ -44,7 +44,7 @@ footer{background:#38252e;color:#fff;padding:28px 6%;text-align:center;font-size
  <article class="product"><img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80" alt="Face Wash"><div class="info"><div class="tag">SKINCARE</div><h3>Face Wash</h3><div class="price">Rs. 450</div><button class="buy" onclick="add(3)">Add to Cart</button></div></article>
  <article class="product"><img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=80" alt="Lip Gloss"><div class="info"><div class="tag">MAKEUP</div><h3>Lip Gloss</h3><div class="price">Rs. 450</div><button class="buy" onclick="add(4)">Add to Cart</button></div></article>
  <article class="product"><img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=80" alt="Lip Balm"><div class="info"><div class="tag">LIP CARE</div><h3>Lip Balm</h3><div class="price">Rs. 450</div><button class="buy" onclick="add(5)">Add to Cart</button></div></article>
- <article class="product"><img src="https://images.pexels.com/photos/893873/pexels-photo-893873.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Mehndi design on hand" loading="lazy"><div class="info"><div class="tag">MEHNDI</div><h3>Mehndi</h3><div class="price">Rs. 200</div><button class="buy" onclick="add(6)">Add to Cart</button></div></article>
+ <article class="product"><img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=900&q=85" alt="Mehndi design on hand" loading="lazy"><div class="info"><div class="tag">MEHNDI</div><h3>Mehndi</h3><div class="price">Rs. 200</div><button class="buy" onclick="add(6)">Add to Cart</button></div></article>
 </div>
 </section>
 <section class="about" id="about"><h2>Welcome to My Own Store</h2>Beauty picks made for your everyday glow. Browse your favourites and order easily through WhatsApp.</section>
@@ -68,7 +68,7 @@ const products=[
 {id:3,name:"Face Wash",cat:"SKINCARE",price:450,img:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"},
 {id:4,name:"Lip Gloss",cat:"MAKEUP",price:450,img:"https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=80"},
 {id:5,name:"Lip Balm",cat:"LIP CARE",price:450,img:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=80"},
-{id:6,name:"Mehndi",cat:"MEHNDI",price:200,img:"https://images.pexels.com/photos/893873/pexels-photo-893873.jpeg?auto=compress&cs=tinysrgb&w=900"}];
+{id:6,name:"Mehndi",cat:"MEHNDI",price:200,img:"https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=900&q=85"}];
 const cart={};let pendingProduct=null,selectedColor=null;
 const colorSets={1:[["Red","#d71920"],["Pink","#f48fb1"],["Nude","#c69c83"],["Maroon","#800020"],["Brown","#795548"],["Berry","#8e2454"]],2:[["Red","#e53935"],["Pink","#f48fb1"],["Black","#222"],["White","#fff"],["Purple","#8e44ad"],["Blue","#2878c7"],["Nude","#c69c83"],["Green","#39845a"],["Maroon","#800020"]]};
 const money=n=>"Rs. "+n.toLocaleString("en-PK");
