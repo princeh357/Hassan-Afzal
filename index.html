@@ -15,7 +15,7 @@ nav{display:flex;gap:18px;align-items:center}nav a{color:var(--ink);text-decorat
 .hero{padding:58px 7%;background:linear-gradient(110deg,#fff1f6 0%,#fff 70%);display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
 .eyebrow{color:var(--pink);letter-spacing:3px;font-size:12px;font-weight:bold}.hero h1{font:clamp(35px,5vw,60px) Georgia,serif;line-height:1.08;margin:13px 0}.hero p{color:var(--muted);line-height:1.7;max-width:470px}.primary{display:inline-block;background:var(--pink);color:white;padding:13px 23px;border-radius:28px;text-decoration:none;font-weight:bold;margin-top:10px}
 .hero img{width:100%;height:340px;object-fit:cover;border-radius:22px;box-shadow:0 16px 45px #9f315d20}
-.section{padding:48px 6%}.section h2{text-align:center;font:34px Georgia,serif;margin:0 0 8px}.sub{text-align:center;color:var(--muted);margin:0 0 28px}
+.section{padding:48px 6%}.section h2{text-align:center;font:34px Georgia,serif;margin:0 0 8px}.sub{text-align:center;color:var(--muted);margin:0 0 12px}.product-count{text-align:center;color:var(--deep);font-weight:bold;font-size:14px;margin:0 0 28px}
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:white;transition:.2s}.product:hover{transform:translateY(-4px);box-shadow:0 12px 30px #9f315d14}.product img{width:100%;height:205px;object-fit:cover;background:var(--pale)}.info{padding:15px}.tag{font-size:10px;letter-spacing:1px;color:var(--pink);font-weight:bold}.info h3{font-size:16px;margin:8px 0}.price{font-weight:bold;color:var(--deep);font-size:17px}.buy{width:100%;border:0;background:var(--pale);color:var(--deep);padding:11px;border-radius:9px;font-weight:bold;cursor:pointer;margin-top:12px}.buy:hover{background:var(--pink);color:white}
 .about{background:var(--pale);text-align:center;padding:36px 8%;line-height:1.8;color:var(--muted)}.about h2{font:30px Georgia,serif;color:var(--ink);margin:0 0 10px}
 footer{background:#38252e;color:#fff;padding:28px 6%;text-align:center;font-size:13px}footer strong{font:22px Georgia,serif}
@@ -36,7 +36,7 @@ footer{background:#38252e;color:#fff;padding:28px 6%;text-align:center;font-size
  <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=85" alt="Beauty makeup collection">
 </section>
 <section class="section" id="products">
- <h2>Our Best Sellers</h2><p class="sub">A little beauty treat, just for you ✨</p>
+ <h2>Our Best Sellers</h2><p class="sub">A little beauty treat, just for you ✨</p><p class="product-count">Total Products: <span id="productCount">0</span></p>
  <div class="products" id="productGrid"></div>
 </section>
 <section class="about" id="about"><h2>Welcome to My Own Store</h2>Beauty picks made for your everyday glow. Browse your favourites and order easily through WhatsApp.</section>
@@ -63,6 +63,7 @@ const cart={};
 const money=n=>"Rs. "+n.toLocaleString("en-PK");
 function render(){
  document.getElementById("productGrid").innerHTML=products.map(p=>`<article class="product"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="info"><div class="tag">${p.cat}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div><button class="buy" onclick="add(${p.id})">Add to Cart</button></div></article>`).join("");
+ document.getElementById("productCount").textContent=products.length;
  document.getElementById("count").textContent=Object.values(cart).reduce((a,b)=>a+b,0);
 }
 function add(id){cart[id]=(cart[id]||0)+1;render();openCart()}
